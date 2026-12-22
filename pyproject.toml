@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigov-inspect"
+version = "0.1.0rc1"
+description = "External Inspect AI reference extension for AIGov Core-authorized synthetic tool execution"
+requires-python = ">=3.11"
+readme = "README.md"
+license-files = ["LICENSE"]
+license = "AGPL-3.0-only"
+dependencies = ["inspect-ai==0.3.298", "aigov-py==0.4.0rc1"]
+
+[project.entry-points.inspect_ai]
+aigov_inspect = "aigov_inspect._registry"
+
+[tool.setuptools.packages.find]
+where = ["src"]
